@@ -7,6 +7,14 @@
     "strict": true,
     "noImplicitOverride": true,
     "noPropertyAccessFromIndexSignature": true,
+    "paths": {
+      "mini-buttons": [
+        "./dist/mini-buttons"
+      ],
+      "mini-ui": [
+        "./dist/mini-ui"
+      ]
+    },
     "noImplicitReturns": true,
     "noFallthroughCasesInSwitch": true,
     "skipLibCheck": true,

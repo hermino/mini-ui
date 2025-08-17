@@ -1,0 +1,177 @@
+<div class="min-h-screen bg-gradient-to-br from-gray-50 to-gray-200 p-8">
+  <header class="text-center mb-12 p-8 bg-white rounded-2xl shadow-lg max-w-4xl mx-auto">
+    <h1 class="text-4xl font-bold text-gray-900 mb-2">Mini-UI Demo</h1>
+    <p class="text-lg text-gray-600 mb-6">Sistema de Design com Diretivas + Classes Utilitárias</p>
+    <button
+      (click)="goBack()"
+      class="px-6 py-3 bg-gray-500 text-white rounded-lg font-medium hover:bg-gray-600 transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2"
+    >
+      ← Voltar ao Dashboard
+    </button>
+  </header>
+
+  <main class="max-w-6xl mx-auto space-y-8">
+    <!-- Ripple Directive -->
+    <section class="bg-white rounded-2xl p-8 shadow-lg">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6 pb-3 border-b-2 border-gray-200">🎯 Ripple Effect</h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <button
+          miniRipple
+          class="px-8 py-4 bg-primary-500 text-white rounded-xl font-medium hover:bg-primary-600 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+        >
+          Clique para ver ripple
+        </button>
+
+        <button
+          miniRipple
+          class="px-8 py-4 bg-danger-500 text-white rounded-xl font-medium hover:bg-danger-600 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-danger-500 focus:ring-offset-2"
+        >
+          Ripple vermelho
+        </button>
+
+        <button
+          miniRipple
+          class="px-8 py-4 bg-success-500 text-white rounded-xl font-medium hover:bg-success-600 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-success-500 focus:ring-offset-2"
+        >
+          Ripple verde
+        </button>
+      </div>
+    </section>
+
+    <!-- Toggle Directive -->
+    <section class="bg-white rounded-2xl p-8 shadow-lg">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6 pb-3 border-b-2 border-gray-200">🔄 Toggle States</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <button
+          miniToggle
+          [active]="isToggled"
+          (toggle)="onToggle($event)"
+          class="px-8 py-4 border-2 border-primary-500 text-primary-500 rounded-xl font-medium hover:bg-primary-50 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+        >
+          Toggle: {{ isToggled ? 'ON' : 'OFF' }}
+        </button>
+
+        <button
+          miniToggle
+          [active]="false"
+          class="px-8 py-4 border-2 border-gray-400 text-gray-600 rounded-xl font-medium hover:bg-gray-50 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-gray-400 focus:ring-offset-2"
+        >
+          Favorito ⭐
+        </button>
+      </div>
+    </section>
+
+    <!-- Loading Directive -->
+    <section class="bg-white rounded-2xl p-8 shadow-lg">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6 pb-3 border-b-2 border-gray-200">⏳ Loading States</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <button
+          miniLoading
+          [loading]="isLoading"
+          loadingText="Salvando..."
+          (click)="simulateLoading()"
+          class="px-8 py-4 bg-success-500 text-white rounded-xl font-medium hover:bg-success-600 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-success-500 focus:ring-offset-2"
+        >
+          Simular Loading
+        </button>
+
+        <button
+          miniLoading
+          [loading]="false"
+          class="px-8 py-4 bg-primary-500 text-white rounded-xl font-medium hover:bg-primary-600 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+        >
+          Botão Normal
+        </button>
+      </div>
+    </section>
+
+    <!-- Mask Directive -->
+    <section class="bg-white rounded-2xl p-8 shadow-lg">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6 pb-3 border-b-2 border-gray-200">🎭 Input Masks</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">Telefone</label>
+          <input
+            miniMask="(99) 99999-9999"
+            [(ngModel)]="phone"
+            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200"
+            placeholder="(11) 99999-9999"
+          />
+        </div>
+
+        <div class="space-y-2">
+          <label class="block text-sm font-medium text-gray-700">CPF</label>
+          <input
+            miniMask="999.999.999-99"
+            class="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-primary-500 focus:border-primary-500 transition-all duration-200"
+            placeholder="000.000.000-00"
+          />
+        </div>
+      </div>
+    </section>
+
+    <!-- Tooltip Directive -->
+    <section class="bg-white rounded-2xl p-8 shadow-lg">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6 pb-3 border-b-2 border-gray-200">💬 Tooltips</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <button
+          miniTooltip="Tooltip no topo!"
+          tooltipPosition="top"
+          class="px-8 py-4 bg-gray-600 text-white rounded-xl font-medium hover:bg-gray-700 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2"
+        >
+          Hover (Top)
+        </button>
+
+        <button
+          miniTooltip="Tooltip à direita!"
+          tooltipPosition="right"
+          class="px-8 py-4 bg-gray-600 text-white rounded-xl font-medium hover:bg-gray-700 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2"
+        >
+          Hover (Right)
+        </button>
+
+        <button
+          miniTooltip="Tooltip embaixo!"
+          tooltipPosition="bottom"
+          class="px-8 py-4 bg-gray-600 text-white rounded-xl font-medium hover:bg-gray-700 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2"
+        >
+          Hover (Bottom)
+        </button>
+
+        <button
+          miniTooltip="Tooltip à esquerda!"
+          tooltipPosition="left"
+          class="px-8 py-4 bg-gray-600 text-white rounded-xl font-medium hover:bg-gray-700 transition-all duration-200 transform hover:-translate-y-1 hover:shadow-xl focus:outline-none focus:ring-2 focus:ring-gray-600 focus:ring-offset-2"
+        >
+          Hover (Left)
+        </button>
+      </div>
+    </section>
+
+    <!-- Classes Utilitárias -->
+    <section class="bg-white rounded-2xl p-8 shadow-lg">
+      <h2 class="text-2xl font-semibold text-gray-800 mb-6 pb-3 border-b-2 border-gray-200">🎨 Classes Utilitárias</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 bg-primary-100 border border-primary-200 rounded-xl shadow-md">
+          <h3 class="font-semibold text-primary-800 mb-2">Cores Primary</h3>
+          <p class="text-sm text-primary-600">bg-primary-100, text-primary-800</p>
+        </div>
+
+        <div class="p-6 bg-success-100 border border-success-200 rounded-xl shadow-md">
+          <h3 class="font-semibold text-success-800 mb-2">Cores Success</h3>
+          <p class="text-sm text-success-600">bg-success-100, text-success-800</p>
+        </div>
+
+        <div class="p-6 bg-danger-100 border border-danger-200 rounded-xl shadow-md">
+          <h3 class="font-semibold text-danger-800 mb-2">Cores Danger</h3>
+          <p class="text-sm text-danger-600">bg-danger-100, text-danger-800</p>
+        </div>
+
+        <div class="p-6 bg-gray-100 border border-gray-200 rounded-xl shadow-lg">
+          <h3 class="font-semibold text-gray-800 mb-2">Sombras</h3>
+          <p class="text-sm text-gray-600">shadow-lg, rounded-xl</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

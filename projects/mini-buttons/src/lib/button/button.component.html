@@ -1,0 +1,36 @@
+<button
+  class="btn__inner"
+  [attr.aria-disabled]="ariaDisabled()"
+  [attr.aria-busy]="ariaBusy()"
+  [attr.type]="type()"
+  [disabled]="disabled() || loading()"
+  (click)="onClick($event)"
+>
+  @if (icon() && iconPosition() === 'left') {
+  <span class="btn__icon btn__icon--left" aria-hidden="true">
+    <ng-content select="[icon]"></ng-content>
+    @if (icon()) {<i [class]="icon()"></i>}
+  </span>
+  }
+
+  <span class="btn__label">
+    <ng-content></ng-content>
+  </span>
+
+  @if (icon() && iconPosition() === 'right') {
+  <span class="btn__icon btn__icon--right" aria-hidden="true">
+    <ng-content select="[icon]"></ng-content>
+    @if (icon()) {<i [class]="icon()"></i>}
+  </span>
+
+  } @if (loading()) {
+  <span class="btn__spinner" aria-hidden="true"></span>
+  } @if (ripple()?.active) {
+  <span
+    class="btn__ripple"
+    [style.left.px]="ripple()?.x"
+    [style.top.px]="ripple()?.y"
+    aria-hidden="true"
+  ></span>
+  }
+</button>

@@ -1,0 +1,53 @@
+<div class="dashboard-container">
+  <header class="dashboard-header">
+    <h1>Dashboard E-commerce</h1>
+    <div class="user-info">
+      <span>Bem-vindo, {{ currentUser?.name }}!</span>
+      <button class="btn-logout" (click)="logout()">Sair</button>
+    </div>
+  </header>
+
+  <main class="dashboard-content">
+    <div class="dashboard-grid">
+      <div class="dashboard-card">
+        <h3>Vendas do Mês</h3>
+        <p class="metric">R$ 15.750,00</p>
+        <span class="growth positive">+12.5%</span>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Pedidos</h3>
+        <p class="metric">248</p>
+        <span class="growth positive">+8.2%</span>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Produtos</h3>
+        <p class="metric">1.234</p>
+        <span class="growth neutral">+2.1%</span>
+      </div>
+
+      <div class="dashboard-card">
+        <h3>Clientes</h3>
+        <p class="metric">456</p>
+        <span class="growth positive">+15.3%</span>
+      </div>
+    </div>
+
+    <div class="recent-activity">
+      <h3>Atividade Recente</h3>
+      <ul>
+        <li>Novo pedido #1234 - R$ 89,90</li>
+        <li>Produto "Smartphone XYZ" adicionado</li>
+        <li>Cliente "João Silva" cadastrado</li>
+        <li>Pedido #1233 entregue</li>
+      </ul>
+    </div>
+
+    <div class="demo-section">
+      <h3>🚀 Demonstração Mini-UI</h3>
+      <p>Veja nossa biblioteca de componentes em ação!</p>
+      <a href="/demo" class="btn-demo">Ver Demo do Mini-UI</a>
+    </div>
+  </main>
+</div>
